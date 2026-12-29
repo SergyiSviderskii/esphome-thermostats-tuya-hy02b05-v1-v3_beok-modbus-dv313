@@ -215,3 +215,8 @@ button:
 >I would also like to mention that these thermostats appear in another [repository](https://github.com/SergyiSviderskii/Smart-Heater-ASUTP) of mine as well. 
 >There is a very minor difference between the firmware versions: the one in this repository does not include the heartbeat module or the switching control for power-level
 >adjustment. The relevant sections of code have been commented out to avoid overloading the channel with unnecessary [signals](./device/common/function/thermostats/hy02b05_version_1_and_3.yaml).
+
+## Acknowledgments
+
+* **Architecture & Testing:** All protocol reverse-engineering, hardware integration, and real-world testing were performed by the author.
+* **AI Development Assistance:** AI assistants (Google Gemini, Yandex Alice) were used as supporting tools for C++/YAML code refactoring, debugging, and documentation drafting.
