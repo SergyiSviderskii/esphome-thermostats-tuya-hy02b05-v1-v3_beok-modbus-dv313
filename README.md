@@ -109,7 +109,7 @@ substitutions:
 
 packages:
   thermostat_base:
-    url: https://github.com/SergyiSviderskii/esphome-tuya-thermostats-hy02b05
+    url: https://github.com/SergyiSviderskii/esphome-thermostats-tuya-hy02b05-v1-v3_beok-modbus-dv313
     ref: main
     files:
       - device/thermostats/general.yaml
@@ -138,11 +138,39 @@ substitutions:
 
 packages:
   thermostat_base:
-    url: https://github.com/SergyiSviderskii/esphome-tuya-thermostats-hy02b05
+    url: https://github.com/SergyiSviderskii/esphome-thermostats-tuya-hy02b05-v1-v3_beok-modbus-dv313
     ref: main
     files:
       - device/thermostats/general.yaml
       - device/common/function/thermostats/hy02b05_version_1_and_3.yaml
+    refresh: 1d # Use 'never' to lock the version, or '1d' to check for updates daily
+```
+```yaml
+# Beok Modbus DV313 (ESPHome / Home Assistant)
+
+# Simply omitting a value in the firmware’s "password_ota" (configuration/metadata) does not
+# eliminate the empty value—even empty quotation marks still act as a "passport" entry.
+# To get rid of it completely, you need to comment it out in the code itself.  
+substitutions:
+  hostname: "thermostat-beok-modbus-dv313"                    # device name 
+  #key_api: ""  
+  password_ota: ""                                              # set the device profile via an over-the-air (OTA) firmware update
+  installation_area: "dom -..."                                 # location zone
+  # Replace with your actual climate entity_id
+  #  This device name is required so that values  within the 
+  #  Home System Lovelace interface can change without the 
+  #  interface itself needing to be reloaded. 
+  #  (In particular, this was done to record the maximum and 
+  #  minimum temperatures following a change.)
+  reload_config: "climate.dom_termostat"                         # Replace with your actual climate entity_id
+
+packages:
+  thermostat_base:
+    url: https://github.com/SergyiSviderskii/esphome-thermostats-tuya-hy02b05-v1-v3_beok-modbus-dv313
+    ref: main
+    files:
+      - device/thermostats/general.yaml
+      - device/common/function/thermostats/beok_modbus_dv313.yaml
     refresh: 1d # Use 'never' to lock the version, or '1d' to check for updates daily
 ```
 ## Lovelace Dashboard (`lovelace_thermostat.yaml`)
