@@ -90,7 +90,7 @@ Instead of manually copying folders to `/config/esphome/`, you can pull the conf
 Create a new device in ESPHome, make sure all required keys from `secrets.yaml` are added to your local `/config/esphome/secrets.yaml`, and paste the following configuration:
 
 ```yaml
-# HY02B05 TYUA (tywe3s)) PROTOCOL VERSION 1
+# HY02B05 TUYA (tywe3s)) PROTOCOL VERSION 1
 
 # Simply omitting a value in the firmware’s "password_ota" (configuration/metadata) does not
 # eliminate the empty value—even empty quotation marks still act as a "passport" entry.
@@ -119,7 +119,7 @@ packages:
     refresh: 1d # Use 'never' to lock the version, or '1d' to check for updates daily
 ```
 ```yaml
-# HY02B05 TYUA (tywe3s)) PROTOCOL VERSION 3
+# HY02B05 TUYA (tywe3s)) PROTOCOL VERSION 3
 
 # Simply omitting a value in the firmware’s "password_ota" (configuration/metadata) does not
 # eliminate the empty value—even empty quotation marks still act as a "passport" entry.
