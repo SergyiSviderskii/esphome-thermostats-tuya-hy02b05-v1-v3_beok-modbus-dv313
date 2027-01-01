@@ -189,6 +189,8 @@ cards:
           name: Floor temp ctrl diff
         - entity: number.dom_thermostat_floor_temp_set
           name: Floor temp set
+        - entity: switch.dom_thermostat_antifreeze_set
+          name: Antifreeze set           
         - entity: select.dom_thermostat_power_memory
           name: Power memory
         - entity: number.dom_thermostat_room_temp_set_max
