@@ -1,7 +1,8 @@
-# THERMOSTAT HY02B05 — Tuya Protocol v1 & v3 (ESPHome / Home Assistant)
+# ESPHome Thermostats: Tuya HY02B05 (v1 & v3) & Beok Modbus DV313 (ESPHome / Home Assistant)
 
-Unified custom ESPHome external component and configuration for the HY02B05 thermostat
-(TYWE3S / ESP8266), supporting both **Tuya MCU Protocol v1** and **Protocol v3**.
+A unified collection of production-tested ESPHome configurations and Home Assistant Lovelace dashboards for all wall thermostats in my setup:
+- **HY02B05** (TYWE3S / ESP8266) — custom C++ external component supporting **Tuya MCU Protocol v1** and **Protocol v3**.
+- **Beok Modbus DV313 / BOT-313** (ESP-02S / ESP8285) — native ESPHome `modbus_controller` implementation without external C++ components.
 
 ## Why Use This Custom External Component?
 
@@ -173,6 +174,33 @@ packages:
       - device/common/function/thermostats/beok_modbus_dv313.yaml
     refresh: 1d # Use 'never' to lock the version, or '1d' to check for updates daily
 ```
+## THERMOSTAT BEOK MODBUS DV313 (ESP-02S / ESP8285)
+
+In addition to the Tuya-based HY02B05 thermostats above, this repository includes a complete ESPHome integration for the **Beok DV313 / BOT-313** thermostat (`device/common/function/thermostats/beok_modbus_dv313.yaml`).
+
+Unlike the HY02B05, this model communicates over **Modbus RTU (9600 baud)** alongside Broadlink status frames for the display Wi-Fi indicator. Therefore, it requires **no custom C++ external component**—everything runs natively on standard ESPHome `modbus_controller`, `uart`, and `template` entities, featuring:
+- Full control over operating modes (`Manual` / `Program` / `TempProg`), sensor selection (`built-in` / `external` / `built-in_external`), and engineering registers (`0x0000`–`0x0007`, `0x0016`).
+- Automatic time synchronization (`0x0008`–`0x0009`) and stepped display Wi-Fi icon control (`0x00` -> `0x01` -> `0x02`).
+- Cascading lock protection (`Lock` -> `Setting` -> `Setting Points`) and 6+2 schedule editing (`0x000A`–`0x0015`) with real-time chronology validation and `Save` / `Cancel` buffering.
+
+### Hardware Modification: Replacing the Stock Module with ESP-02S
+
+To run ESPHome on the Beok DV313, the factory Broadlink Wi-Fi module (**WT1SBSL**) is replaced with an **ESP-02S** (ESP8285) module. For additional hardware teardown photos, board revisions, and Broadlink protocol details, refer to the [mosave/Beok2MQTT](https://github.com/mosave/Beok2MQTT) repository, which served as a valuable reference during hardware adaptation.
+
+#### Wiring Pinout (`WT1SBSL` -> `ESP-02S`)
+
+| Thermostat Board Pin (`WT1SBSL`) | `ESP-02S` Pin | Function / Notes |
+|----------------------------------|---------------|------------------|
+| `1` or `14` (`GND`) | `GND` | Common ground |
+| `2` or `13` (`VCC 3.3V`) | `VCC` | +3.3V power supply |
+| `4` (`UART_TX`) | `RXD0` (`GPIO3`) | Receive data from thermostat MCU |
+| `5` (`UART_RX`) | `TXD0` (`GPIO1`) | Transmit data to thermostat MCU |
+
+### Lovelace Card for Beok DV313
+
+A dedicated Home Assistant Lovelace configuration (`lovelace_beok_dv313.yaml`) is included in the repository. It uses **only built-in Home Assistant cards** (`tile`, `thermostat`, `entities`, `glance`, `button`, `conditional`) with `hold_action` protection against accidental taps and full 6+2 schedule editing.
+
+
 ## Lovelace Dashboard (`lovelace_thermostat.yaml`)
 
 The included `lovelace_thermostat.yaml` provides a complete dashboard card utilizing
