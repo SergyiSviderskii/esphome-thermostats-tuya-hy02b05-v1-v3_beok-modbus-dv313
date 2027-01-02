@@ -93,7 +93,7 @@ cards:
                 - type: climate-hvac-modes
                   hvac_modes:
                     - heat
-              name: Термостат
+              name: ''
   - type: horizontal-stack
     cards:
       - type: conditional
