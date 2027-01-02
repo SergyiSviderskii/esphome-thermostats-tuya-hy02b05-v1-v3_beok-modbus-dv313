@@ -201,14 +201,14 @@ To run ESPHome on the Beok DV313, the factory Broadlink Wi-Fi module (**WT1SBSL*
 A dedicated Home Assistant Lovelace configuration (`lovelace_beok_dv313.yaml`) is included in the repository. It uses **only built-in Home Assistant cards** (`tile`, `thermostat`, `entities`, `glance`, `button`, `conditional`) with `hold_action` protection against accidental taps and full 6+2 schedule editing.
 
 
-## Lovelace Dashboard (`lovelace_thermostat.yaml`)
+## Lovelace Dashboard (`lovelace_thermostat_....yaml`)
 
-The included `lovelace_thermostat.yaml` provides a complete dashboard card utilizing
+The included `lovelace_thermostat_....yaml` provides a complete dashboard card utilizing
 all entities exposed by this custom external component (including 6-period schedule
 editing with chronology validation, save/cancel buffering, and engineering settings).
 
 To use it in Home Assistant: create a Masonry view, add a Manual card, paste the YAML
-from `lovelace_thermostat.yaml`, and replace `dom_termostat` with your device name.
+from `lovelace_thermostat_....yaml`, and replace `dom_termostat` with your device name.
 
 ## Troubleshooting: Protocol MCU Stuck at `init_state: 4` (Unbrick Guide)
 
